@@ -1,0 +1,4 @@
+fields @timestamp, errorType, route, correlationId
+| filter level = "ERROR"
+| stats count(*) as errorCount by errorType, route
+| sort errorCount desc

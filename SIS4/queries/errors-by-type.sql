@@ -1,0 +1,5 @@
+fields @timestamp, errorType, route
+| filter level = "ERROR"
+| stats count(*) as n by errorType, route
+| sort n desc
+| limit 20
